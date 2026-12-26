@@ -128,7 +128,10 @@ function client(){
 }
 const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 let sid=nid(),cn='',cu='';
-function waLink(){let t=`اختيار الأسقف | Ceiling selection\nالاسم: ${cn}\nالوحدة: ${cu}\n`;
+let last='',job={};
+function pid(){const k=JSON.stringify([cn,cu,sel.map(s=>[s.s,s.t])]);if(k!==last){last=k;sid=nid()}}
+function save(){const id=sid;return job[id]||(job[id]=fetch(API,{method:'POST',keepalive:true,body:JSON.stringify({id,name:cn,unit:cu,items:sel.map(s=>({s:s.s,t:s.t}))})}).then(r=>r.json()).then(d=>{if(!d.ok)throw 0}).catch(e=>{delete job[id];throw e}))}
+function waLink(){pid();let t=`اختيار الأسقف | Ceiling selection\nالاسم: ${cn}\nالوحدة: ${cu}\n`;
  sel.forEach((s,i)=>t+=`\n${i+1}) ${SP[s.s][1]} - ${TI[s.t][2]}\n   ${SP[s.s][0]} - ${TI[s.t][1]}`);
  t+=`\n\nAZ-${sid}:${sel.map(s=>s.s+'.'+s.t).join(',')}`;
  return'https://wa.me/201035948007?text='+encodeURIComponent(t)}
@@ -139,14 +142,14 @@ function sendBox(){
  <div class="row" id="act"></div><p class="mu" id="msg"></p><button class="btn alt" data-x="1">Close · إغلاق</button></div></div>`;
  const up=()=>{cn=$('#cn').value.trim();cu=$('#cu').value.trim();const ok=cn&&cu;
   $('#msg').textContent=ok?'':'اكتب الاسم ورقم الوحدة';
-  $('#act').innerHTML=!ok?'':API?'<button class="btn" id="go">إرسال · Send</button>':wa('فتح واتساب · Open WhatsApp');
+  $('#act').innerHTML=!ok?'':(API?'<button class="btn" id="go">إرسال · Send</button>':'')+wa('إرسال بالواتساب · WhatsApp');
+  if(ok&&API)$('#act a').onclick=()=>{save().catch(()=>{})};
   if(ok&&API)$('#go').onclick=send};
  $('#cn').oninput=$('#cu').oninput=up;up()}
 async function send(){
- $('#go').disabled=true;$('#msg').textContent='جاري الإرسال…';
- try{const r=await fetch(API,{method:'POST',body:JSON.stringify({id:sid,name:cn,unit:cu,items:sel.map(s=>({s:s.s,t:s.t}))})});
-  if(!(await r.json()).ok)throw 0;
-  $('#act').innerHTML='';$('#msg').textContent='تم الإرسال لأبو زهرة ✓ Sent';sid=nid()}
+ $('#go').disabled=true;$('#msg').textContent='جاري الإرسال…';pid();
+ try{await save();
+  $('#act').innerHTML=wa('ابعت نسخة واتساب · WhatsApp copy');$('#msg').textContent='تم الإرسال لأبو زهرة ✓ Sent'}
  catch(e){$('#act').innerHTML=wa('إرسال بالواتساب · Send by WhatsApp');$('#msg').textContent='تعذّر الإرسال التلقائي، ابعت اختيارك بالواتساب.'}}
 function detail(id){
  const t=TI[id],ok=t[5],def=space!=='all'&&ok.includes(space)?space:ok[0];
