@@ -68,14 +68,14 @@ textarea{width:100%;min-height:220px;font:13px/1.5 ui-monospace,Menlo,monospace;
 <script>
 const API='https://script.google.com/macros/s/AKfycbxI9VmMuRERoelUe_VZcCmKxLch-szXqp2sQtc4QhhEb1egS10l2JPFlUWZK3mZaCd63g/exec';
 const S=40,P=10;
-const SP={rec:['Reception','الريسيبشن'],mst:['Master Bedroom','غرفة النوم الرئيسية'],liv:['Living Room','المعيشة'],din:['Dining','السفرة'],kid:['Kids Bedroom','غرفة الأطفال'],bed:['Bedrooms','غرف النوم'],cor:['Corridors','الطرقات'],ent:['Entrance','المدخل'],kit:['Kitchen','المطبخ'],stu:['Study','المكتب']};
+const SP={rec:['Reception','الريسيبشن'],mst:['Master Bedroom','غرفة النوم الرئيسية'],liv:['Living Room','المعيشة'],din:['Dining','السفرة'],kid:['Kids Bedroom','غرفة الأطفال'],bed:['Bedrooms','غرف النوم'],cor:['Corridors','الطرقات'],ent:['Entrance','المدخل'],kit:['Kitchen','المطبخ'],stu:['Study','المكتب'],gbt:['Guest Bathroom','حمام الضيوف'],mbt:['Master Bathroom','حمام الماستر'],bth:['Main Bathroom','الحمام الرئيسي']};
 // id, EN, AR, tagline EN, tagline AR, spaces (ordered simple -> rich)
 const T=[
-['flat','Flat Ceiling','سقف فلات مستوي','Pure, clean simplicity','بساطة تمنح الغرفة اتساعاً',['kid','cor','ent']],
-['groove','Groove Lines Ceiling','سقف بخطوط جروف','Subtle detail, quiet style','تفاصيل هادئة بلمسة عصرية',['bed','kid','liv']],
-['spot','Recessed Spotlight Ceiling','سقف بسبوت لايت','Focused light, minimal look','إضاءة مركّزة بمظهر مبسّط',['cor','ent','kit','kid']],
-['linear','Linear Light Ceiling','سقف بإضاءة خطية','Clean lines of light','خطوط ضوء أنيقة',['cor','ent','liv','din']],
-['shadow','Shadow Gap Ceiling','سقف شادو جاب','Crisp, architectural edges','حواف دقيقة بطابع معماري',['rec','mst','cor']],
+['flat','Flat Ceiling','سقف فلات مستوي','Pure, clean simplicity','بساطة تمنح الغرفة اتساعاً',['kid','cor','ent','gbt','mbt','bth']],
+['groove','Groove Lines Ceiling','سقف بخطوط جروف','Subtle detail, quiet style','تفاصيل هادئة بلمسة عصرية',['bed','kid','liv','gbt','mbt','bth']],
+['spot','Recessed Spotlight Ceiling','سقف بسبوت لايت','Focused light, minimal look','إضاءة مركّزة بمظهر مبسّط',['cor','ent','kit','kid','gbt','mbt','bth']],
+['linear','Linear Light Ceiling','سقف بإضاءة خطية','Clean lines of light','خطوط ضوء أنيقة',['cor','ent','liv','din','gbt','mbt','bth']],
+['shadow','Shadow Gap Ceiling','سقف شادو جاب','Crisp, architectural edges','حواف دقيقة بطابع معماري',['rec','mst','cor','gbt','mbt','bth']],
 ['track','Track Light Ceiling','سقف تراك لايت','Light that follows your taste','إضاءة مرنة تتبع ذوقك',['rec','liv','stu']],
 ['twolevel','Two-Level Ceiling','سقف ليفيلين','Depth that defines the space','عمق يرسم هوية الغرفة',['liv','bed']],
 ['cove','Cove Lighting Ceiling','سقف بإضاءة كوف مخفية','Soft light, calm mood','إضاءة ناعمة وأجواء هادئة',['rec','liv','mst']],
@@ -119,7 +119,7 @@ function typeCard(t){return`<button class="card" data-t="${t[0]}">${draw(t[0])}<
 
 function client(){
  const list=T.filter(t=>space==='all'||t[5].includes(space));
- let h=`<h2><span>1 · Choose a space</span><span class="ar">اختر الحيّز</span></h2><div class="chips"><button class="chip ${space==='all'?'on':''}" data-s="all">${b('All spaces','كل الحيّزات')}</button>`;
+ let h=`<h2><span>1 · Choose a space</span><span class="ar">اختر الحيّز</span></h2><div class="mu" style="margin-bottom:8px">اختار الحيّزات الموجودة في وحدتك بس · Pick only the spaces your unit has</div><div class="chips"><button class="chip ${space==='all'?'on':''}" data-s="all">${b('All spaces','كل الحيّزات')}</button>`;
  for(const k in SP)h+=`<button class="chip ${space===k?'on':''}" data-s="${k}">${b(SP[k][0],SP[k][1])}</button>`;
  h+=`</div><h2><span>2 · Pick a ceiling</span><span class="ar">اختر السقف</span></h2><div class="mu">${space==='all'?'Ordered from simple to rich · مرتبة من الأبسط للأغنى':'Best matches for '+SP[space][0]+' · الأنسب لـ '+SP[space][1]}</div><div class="grid" style="margin-top:10px">${list.map(typeCard).join('')}</div>`;
  h+=`<h2><span>3 · My selection</span><span class="ar">اختياري</span></h2>`;
